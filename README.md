@@ -43,8 +43,14 @@ sha256sum -c --quiet SHA256SUMS
 - `python3 scripts/check-upstreams.py` 只读查询公开元数据。退出码 0 表示一致，1 表示有变化，2 表示检查未完成。不会改依赖或推送代码。
 - `./scripts/export-source.sh` 从干净的 Git 仓库导出源码，包含版本记录和构建输入。源码包的 SOURCE-REVISIONS 与预编译包的 BUILD 对应。
 
-## 署名与许可
+## 致谢
 
-Linux 移植与维护由 **FreezeNovo** 负责。感谢 goaaats、Bluefissure、goatcorp、ottercorp、AtmoOmen 及所有上游贡献者。基于 [XIVLauncher.Core](https://github.com/ottercorp/XIVLauncher.Core) 和 [FFXIVQuickLauncher](https://github.com/ottercorp/FFXIVQuickLauncher)，参照 [Soil](https://github.com/AtmoOmen/FFXIVQuickLauncher)。本项目与厂商、上游和插件作者无官方隶属关系。
+感谢 goaaats、Bluefissure、goatcorp、ottercorp、AtmoOmen 及所有上游贡献者。基于 [XIVLauncher.Core](https://github.com/ottercorp/XIVLauncher.Core) 和 [FFXIVQuickLauncher](https://github.com/ottercorp/FFXIVQuickLauncher)，参照 [Soil](https://github.com/AtmoOmen/FFXIVQuickLauncher)。
+
+## 免责声明
+
+- 本项目为非官方启动器，亦非[Soil](https://github.com/AtmoOmen/FFXIVQuickLauncher)的官方Linux移植，与 `SQUARE ENIX`、`盛趣游戏` 均无附属关系。
+- 使用任何第三方启动器都可能伴随潜在风险，请自行评估并承担后果。
+- 项目以社区维护为主，不承诺对所有环境、所有外部服务异常都提供即时支持。
 
 项目沿用 [GNU GPL v3](LICENSE)，无担保。其他组件按各自许可证提供。详见[随包声明](licenses/NOTICE.txt)、[来源记录](licenses/ORIGINS.md)与[运行时组件表](licenses/COMPONENTS.tsv)。
