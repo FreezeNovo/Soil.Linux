@@ -1,6 +1,10 @@
 # Soil Linux
 
-**v0.1.0-alpha.1 · 非官方社区移植 · Linux x86_64**
+**Soil Linux** 是 [XIVLauncherCN (Soil)](https://github.com/AtmoOmen/FFXIVQuickLauncher) 的非官方 Linux 移植项目，旨在为 Linux 用户提供与 Soil 一致的国服启动及插件生态体验。
+
+本项目基于 goatcorp 和 ottercorp 的 XIVLauncher.Core 及 FFXIVQuickLauncher 开发，接入 AtmoOmen 维护的 Soil 框架与插件分发体系。
+
+**v0.1.0-alpha.1 · Linux x86_64**
 
 为使用盛趣国服现有客户端的玩家提供扫码登录、可选快速登录、Wine 环境准备和可选的 Soil / Dalamud 加载。开发和实测环境为 CachyOS x86_64。首次使用请先备份游戏客户端和角色配置。暂不支持从零安装、游戏修复或 WeGame 登录。
 
