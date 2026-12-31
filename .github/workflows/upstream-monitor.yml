@@ -1,0 +1,61 @@
+name: 上游巡检
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: soil-upstream-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    if: github.repository == 'FreezeNovo/Soil.Linux' && github.ref == 'refs/heads/main'
+    name: 检查公开上游
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      snapshot: ${{ steps.scan.outputs.snapshot }}
+      verify: ${{ steps.scan.outputs.verify }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-upstreams.py --actions
+
+  verify:
+    name: 验证分发
+    needs: scan
+    if: needs.scan.outputs.verify == 'true'
+    uses: ./.github/workflows/build-test.yml
+    with:
+      snapshot: ${{ needs.scan.outputs.snapshot }}
+
+  publish:
+    name: 更新兼容性汇总
+    needs: [scan, verify]
+    if: always() && !cancelled() && needs.scan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT: ${{ needs.scan.outputs.snapshot }}
+          VERDICT: ${{ needs.verify.result }}
+        run: python3 scripts/maintenance.py publish

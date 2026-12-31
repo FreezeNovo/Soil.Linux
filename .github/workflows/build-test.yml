@@ -1,0 +1,43 @@
+name: Linux 构建与回归
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      snapshot:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Linux x64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.401'
+      - name: 构建、自测与分发清单核对
+        run: |
+          echo '/global.json' >> .git/info/exclude
+          echo '{"sdk":{"version":"10.0.401","rollForward":"disable"}}' > global.json
+          ./scripts/build.sh --test
+          echo '✅ Linux x64 构建、离线回归与分发清单核对通过。' >> "$GITHUB_STEP_SUMMARY"
+      - name: 在临时目录验证稳定版分发与缓存复用
+        if: inputs.snapshot != ''
+        env:
+          SNAPSHOT: ${{ inputs.snapshot }}
+        run: |
+          ulimit -c 0
+          python3 scripts/maintenance.py verify
+          echo '✅ 已核对框架、运行库、资源文件和二次安装缓存。' >> "$GITHUB_STEP_SUMMARY"

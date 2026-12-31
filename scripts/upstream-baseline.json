@@ -3,6 +3,11 @@
   "ottercorp/FFXIVQuickLauncher": "85f93d05516e02c6e98b2a1215f660c5f1a436b3",
   "AtmoOmen/FFXIVQuickLauncher": "7190794a4843ef595372977c4b04bb6b8d22f3fd",
   "LingLambda/XIVLauncherCN.Linux": "fb6c22ab8b191da43d65ea5bf3e7285886e07c6f",
+  "ottercorp/FFXIVQuickLauncher@CN": "abe94093e71fd4a5435930feef948afe288f9b3f",
+  "goatcorp/XIVLauncher.Core": "43529419497f9ce640669271a8b65b44501d1315",
+  "goatcorp/FFXIVQuickLauncher": "81cebe399ae8a0e527ffdc04a75caaccb38574b9",
+  "goatcorp/xlcore-distrib": "96277e6b4e6c8fcfef4b35b4c94cd819cd355c01",
+  "Dalamud-DailyRoutines/DalamudAssets": "41f788a76f8c403de2aa59c5274253bf424fa249",
   "Dalamud": {
     "tag": "26-12-30-02",
     "latest.7z": "sha256:d79905db08419000998f6fc1ba019ecf511697012533c1d944a5515554304c71",
@@ -13,5 +18,22 @@
     "count": 18,
     "entries_sha256": "deb60ca4a39860919f8d0ded2b6c48cd4c5b899c62dc95644e9e04ebb53af78f"
   },
-  "SDO-V3": {"data": "0.0.0.32", "view": "2026.11.25.0000.0000_7.59"}
+  "SDO-V3": {
+    "data": "0.0.0.32",
+    "view": "2026.11.25.0000.0000_7.59"
+  },
+  "Runtime": {
+    "version": "10.0.16",
+    "runtime": "49d59abed15d08c1369a9b8b4441dc472ef95a915d38c0c1090d0b2d6b5fa9e430cf4e6a410629afeab54dac4b3b0d102ebcdc07ae3930f5954dcf8fe0c30858",
+    "windowsdesktop": "081637c3a6da892d79d44b7590bbfb5d773788999b91b56dc3a944bc292f5c52a158861b3d71f685037702604aec89e48b2d938407d44b582eb80513de361a76"
+  },
+  "Plugins": {
+    "count": 498,
+    "api": 15,
+    "sha256": "c1f743948420526ce85681c9d7705e2ad426725d0ff5671c8545edc057968fc4"
+  },
+  "Wine": {
+    "tag": "10.8.r0.g47f77594",
+    "digest": "sha256:0f1dced2ea2c9d9b8e064454a60c1cf76f6b27f5b2de82372028e157ebe093f5"
+  }
 }

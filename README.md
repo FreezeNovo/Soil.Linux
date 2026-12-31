@@ -39,6 +39,7 @@ sha256sum -c --quiet SHA256SUMS
 
 - 在独立客户端副本上验证了扫码、自动登录、设置保存、无框架启动、框架更新和 DailyRoutines 部分功能。详情与限制见[发行说明](RELEASE.md)。游戏补丁实际写入没有在本轮实测。
 - `--test` 执行离线功能与发行检查、维护工具编译以及入口测试。测试不启动游戏。上游更新可能影响后续兼容性。
+- [自动维护说明](docs/MAINTENANCE.md) · [上游巡检](https://github.com/FreezeNovo/Soil.Linux/actions/workflows/upstream-monitor.yml) · [构建与回归](https://github.com/FreezeNovo/Soil.Linux/actions/workflows/build-test.yml)
 - `python3 scripts/check-upstreams.py` 只读查询公开元数据。退出码 0 表示一致，1 表示有变化，2 表示检查未完成。不会改依赖或推送代码。
 - `./scripts/export-source.sh` 从干净的 Git 仓库导出源码，包含版本记录和构建输入。源码包的 SOURCE-REVISIONS 与预编译包的 BUILD 对应。
 

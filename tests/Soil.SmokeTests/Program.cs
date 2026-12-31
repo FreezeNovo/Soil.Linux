@@ -76,11 +76,32 @@ try
         var runtime = Directory.CreateDirectory(Path.Combine(root, "runtime"));
         var assets = Directory.CreateDirectory(Path.Combine(root, "assets"));
         var updater = new DalamudUpdater(addon, runtime, assets, config, null, null);
+        var cache = Path.Combine(addon.FullName, "soil-downloads");
+        var firstWriteTimes = new Dictionary<string, DateTime>();
         for (var attempt = 1; attempt <= 2; attempt++)
         {
             var result = await SoilDistribution.EnsureLatest(updater, addon, runtime, assets, config);
             Check(result.Runner.Exists && SoilDistribution.VerifyStableFramework(result.Runner.DirectoryName!), "Stable install failed");
             var version = File.ReadAllText(Path.Combine(runtime.FullName, "version"));
+            var writeTimes = Directory.GetFiles(cache).ToDictionary(path => path, File.GetLastWriteTimeUtc);
+            if (attempt == 1) firstWriteTimes = writeTimes;
+            else Check(firstWriteTimes.Count > 0 && firstWriteTimes.Count == writeTimes.Count &&
+                       firstWriteTimes.All(pair => writeTimes.TryGetValue(pair.Key, out var time) && time == pair.Value),
+                       "Second install changed the download cache");
+            if (attempt == 2 && Environment.GetEnvironmentVariable("SOIL_RESULT_FILE") is { } output)
+            {
+                var record = JsonDocument.Parse(File.ReadAllText(Path.Combine(result.Runner.DirectoryName!, "soil-release.json"))).RootElement;
+                string Digest(string name) => Convert.ToHexString(SHA512.HashData(File.ReadAllBytes(Path.Combine(cache, $"{name}-{version}.zip")))).ToLowerInvariant();
+                var files = result.Assets.GetFiles("*", SearchOption.AllDirectories).ToDictionary(
+                    f => Path.GetRelativePath(result.Assets.FullName, f.FullName),
+                    f => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(f.FullName))));
+                File.WriteAllText(output, JsonSerializer.Serialize(new {
+                    tag = record.GetProperty("Tag"), archive = record.GetProperty("ArchiveSha256"),
+                    manifest = Path.GetFileNameWithoutExtension(Directory.GetFiles(cache, "hashes-*.json").Single())["hashes-".Length..],
+                    runtime = new { version, runtime = Digest("runtime"), windowsdesktop = Digest("windowsdesktop") },
+                    assets = result.Assets.Name, files
+                }));
+            }
             Console.WriteLine($"PASS: stable install {attempt}, runtime {version}, {result.Assets.GetFiles("*", SearchOption.AllDirectories).Length} assets");
         }
         return;

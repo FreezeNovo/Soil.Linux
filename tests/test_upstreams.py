@@ -14,6 +14,28 @@ spec.loader.exec_module(watch)
 
 
 class UpstreamTests(unittest.TestCase):
+    def test_baseline_covers_sources(self):
+        self.assertEqual(set(watch.sources()), set(json.loads(watch.BASELINE.read_text())))
+
+    def test_runtime_requires_matching_pair(self):
+        row = {key: {"version": "10.0.16", "files": [
+            {"name": prefix + "-runtime-win-x64.zip", "hash": "A" * 128, "rid": "win-x64",
+             "url": "https://builds.dotnet.microsoft.com/test.zip"}]}
+            for key, prefix in (("runtime", "dotnet"), ("windowsdesktop", "windowsdesktop"))}
+        with patch.object(watch, "get_json", return_value={"latest-runtime": "10.0.16", "releases": [row]}):
+            self.assertEqual(watch.runtime()["runtime"], "a" * 128)
+            row["windowsdesktop"]["version"] = "10.0.15"
+            with self.assertRaises(ValueError):
+                watch.runtime()
+
+    def test_index_and_asset_validation(self):
+        with patch.object(watch, "get_json", return_value=[]), self.assertRaises(ValueError):
+            watch.plugins()
+        entry = {"FileName": "UIRes/../file", "Hash": "A" * 64}
+        with patch.object(watch, "get_json", return_value={"Version": 1, "Assets": [entry]}):
+            with self.assertRaises(ValueError):
+                watch.assets()
+
     def test_report(self):
         def unavailable():
             raise TimeoutError()
