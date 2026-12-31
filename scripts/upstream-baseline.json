@@ -1,0 +1,17 @@
+{
+  "ottercorp/XIVLauncher.Core": "722256b9546e4479c5965cf0d996ebda6e3c6b21",
+  "ottercorp/FFXIVQuickLauncher": "85f93d05516e02c6e98b2a1215f660c5f1a436b3",
+  "AtmoOmen/FFXIVQuickLauncher": "7190794a4843ef595372977c4b04bb6b8d22f3fd",
+  "LingLambda/XIVLauncherCN.Linux": "fb6c22ab8b191da43d65ea5bf3e7285886e07c6f",
+  "Dalamud": {
+    "tag": "26-12-30-02",
+    "latest.7z": "sha256:d79905db08419000998f6fc1ba019ecf511697012533c1d944a5515554304c71",
+    "hashes.json": "sha256:4e3667c16bfae362e389cb0fc24d2de6a8373b3bec083b8eb343b25dfaa6353e"
+  },
+  "Assets": {
+    "version": 7,
+    "count": 18,
+    "entries_sha256": "deb60ca4a39860919f8d0ded2b6c48cd4c5b899c62dc95644e9e04ebb53af78f"
+  },
+  "SDO-V3": {"data": "0.0.0.32", "view": "2026.11.25.0000.0000_7.59"}
+}

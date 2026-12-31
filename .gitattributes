@@ -1,0 +1,4 @@
+# Preserve byte-exact upstream license texts, resources and project inputs.
+licenses/** -text whitespace=-trailing-space,cr-at-eol
+third-party/** -text whitespace=-trailing-space,cr-at-eol
+SOURCE-REVISIONS export-subst

@@ -1,0 +1,40 @@
+Soil Linux 0.1.0-alpha.1  |  非官方 Linux 修改版  |  2026-12-31
+
+本项目基于 XIVLauncher.Core 和 FFXIVQuickLauncher。保留 goaaats、Bluefissure、goatcorp、AtmoOmen、
+ottercorp 及各贡献者的原有版权和许可。Linux 移植与维护 FreezeNovo，修改了国服启动、框架更新、
+数据目录、补丁与登录文件保护、日志、快速登录与凭据存储、构建、分发流程及程序标识。
+本修改版按 GNU GPL 第 3 版分发，允许按许可复制、修改和再分发。在适用法律允许
+的范围内不提供担保。预编译包附 launcher.txt 与 shared.txt。源码见根目录 LICENSE
+及 lib/FFXIVQuickLauncher/LICENSE。游戏、项目名称及商标归各自权利人所有。
+本项目与游戏厂商、上游和插件作者没有官方隶属关系。
+
+上游基线
+https://github.com/ottercorp/XIVLauncher.Core/tree/722256b9546e4479c5965cf0d996ebda6e3c6b21
+https://github.com/ottercorp/FFXIVQuickLauncher/tree/85f93d05516e02c6e98b2a1215f660c5f1a436b3
+参考 https://github.com/AtmoOmen/FFXIVQuickLauncher
+
+获取和再分发
+同一下载位置应免费提供匹配的完整源码包、Linux 预编译包及 SHA256SUMS。
+请用预编译包 BUILD 第二行核对源码包 SOURCE-REVISIONS 中的 launcher 提交。
+构建说明在源码根目录 README.md，分发说明在 docs/DISTRIBUTION.md。
+仅提供上游链接或缺少共享库的主仓库快照无法重建本包。
+
+组件
+COMPONENTS.tsv 列出 Linux 运行时包的实际版本、作者、来源、包哈希及许可路径。
+packages/ 保存包内声明，upstream/ 补足许可文本，.url 记录来源。
+.NET 自包含运行时的版权和第三方声明位于 packages/Microsoft.NETCore.App.Runtime.linux-x64/。
+StbImageSharp 选用 MIT 许可，另见 upstream/stb.txt。
+Downloader 2.2.8 的包内许可为 GPLv3，源码包内含 third-party/Downloader/。
+sdologinentry64.dll 为 ottercorp 的登录组件，源码包包含 licenses/sdologinentry64/
+下的上游 C++ 工程及许可证。盛趣原始 DLL 须由用户已有的游戏客户端提供。
+
+字体以原样嵌入，使用 SIL Open Font License 1.1，完整条款见 upstream/Noto.txt。
+NotoSansCJKsc-Medium.otf 1.004
+Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/).
+FontAwesome5FreeSolid.otf 5.15.4
+Copyright (c) Font Awesome. See upstream/FontAwesome.txt.
+橙色 PNG 与 ICO 原样取自 AtmoOmen/FFXIVQuickLauncher 的 6dfbef9 版本。
+背景、引导图和着色器沿用 XIVLauncher.Core。详细出处见 ORIGINS.md。
+未取得单独的商标授权，本项目不代表上游或厂商。
+未附游戏客户端、Steam SDK、Wine、DXVK、Dalamud 框架、插件或插件激活材料。
+运行时取得的外部组件及联网服务各自适用其许可和使用条款。

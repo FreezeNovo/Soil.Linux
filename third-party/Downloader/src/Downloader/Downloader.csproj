@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net5.0;net45</TargetFrameworks>
+    <LangVersion>9.0</LangVersion>
+    <Version>2.2.8</Version>
+    <Title>Downloader</Title>
+    <Authors>Behzad Khosravifar</Authors>
+    <Company>bezzad</Company>
+    <Description>Fast and reliable multipart downloader with asynchronous progress events for .NET</Description>
+    <PackageProjectUrl>https://github.com/bezzad/Downloader</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/bezzad/Downloader</RepositoryUrl>
+    <PackageTags>download-manager, downloader, download-file, stream-downloader, multipart-download</PackageTags>
+    <PackageReleaseNotes>* Fixed resume downloading doesn't start from saved temp file. issues #46 &amp; #49
+* Fixed executing downloaded file immediately fails with access exception. issue #50</PackageReleaseNotes>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>Downloader.snk</AssemblyOriginatorKeyFile>
+    <Copyright>Copyright (C) 2020 Behzad Khosravifar</Copyright>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageLicenseExpression></PackageLicenseExpression>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageIcon>downloader.png</PackageIcon>
+    <RepositoryType>git</RepositoryType>
+    <AssemblyVersion>2.2.8</AssemblyVersion>
+    <FileVersion>2.2.8</FileVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DocumentationFile></DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="downloader.png" />
+    <None Include="downloader.png">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="downloader.png" />
+  </ItemGroup>
+
+</Project>
